@@ -1,0 +1,47 @@
+name: Sparkle Appcast Action
+description: A GitHub Action to write a signed Sparkle appcast for the update archives of a Mac application
+
+inputs:
+  archives-directory:
+    description: "Directory with the update archives, where appcast.xml is written"
+    required: true
+  download-url-prefix:
+    description: "URL the archives are downloaded from, ending with a slash"
+    required: false
+    default: ""
+  private-key:
+    description: "The EdDSA private key of the update feed"
+    required: true
+  sparkle-version:
+    description: "Sparkle release that provides generate_appcast"
+    required: false
+    default: "2.10.1"
+  sparkle-sha256:
+    description: "SHA-256 of Sparkle-<version>.tar.xz"
+    required: false
+    default: "1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27"
+
+runs:
+  using: composite
+  steps:
+    - name: "Write the appcast"
+      shell: bash
+      env:
+        ARCHIVES_DIR: ${{ inputs.archives-directory }}
+        DOWNLOAD_URL_PREFIX: ${{ inputs.download-url-prefix }}
+        SPARKLE_PRIVATE_KEY: ${{ inputs.private-key }}
+        SPARKLE_VERSION: ${{ inputs.sparkle-version }}
+        SPARKLE_SHA256: ${{ inputs.sparkle-sha256 }}
+        WORK_DIR: ${{ runner.temp }}/sparkle
+      run: '"$GITHUB_ACTION_PATH/scripts/appcast.sh"'
+
+    - name: "Report the appcast"
+      shell: bash
+      env:
+        APPCAST: ${{ inputs.archives-directory }}/appcast.xml
+      run: |
+        echo "## Sparkle appcast" >> "$GITHUB_STEP_SUMMARY"
+        echo "| Metric | Value |" >> "$GITHUB_STEP_SUMMARY"
+        echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+        echo "| Entries | $(grep -c '<item>' "$APPCAST") |" >> "$GITHUB_STEP_SUMMARY"
+        echo "| Signed enclosures | $(grep -c 'sparkle:edSignature=' "$APPCAST") |" >> "$GITHUB_STEP_SUMMARY"
