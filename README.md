@@ -45,8 +45,8 @@ signature, and Sparkle refuses that update.
 | `archives-directory` | | Directory with the update archives, where `appcast.xml` is written |
 | `download-url-prefix` | | URL the archives are downloaded from |
 | `private-key` | | EdDSA private key of the feed |
-| `sparkle-version` | `2.10.1` | Sparkle release |
-| `sparkle-sha256` | the SHA-256 of `Sparkle-2.10.1.tar.xz` | Expected SHA-256 of the release archive |
+| `sparkle-version` | The release in `action.yml` | Sparkle release |
+| `sparkle-sha256` | The SHA-256 of that release's archive | Expected SHA-256 of the release archive |
 
 ## Building and contributing
 
