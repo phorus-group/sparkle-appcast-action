@@ -34,7 +34,7 @@ signature, and Sparkle refuses that update.
 - uses: phorus-group/sparkle-appcast-action@main
   with:
     archives-directory: dist
-    download-url-prefix: https://github.com/tannin-app/tannin/releases/download/${{ github.event.release.tag_name }}/
+    download-url-prefix: https://github.com/phorus-group/tannin/releases/download/${{ github.event.release.tag_name }}/
     private-key: ${{ secrets.SPARKLE_PRIVATE_KEY }}
 ```
 
