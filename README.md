@@ -9,24 +9,11 @@ EdDSA key of the feed.
 
 ## Table of contents
 
-- [What this action does](#what-this-action-does)
 - [Usage](#usage)
 - [Inputs](#inputs)
 - [Building and contributing](#building-and-contributing)
 
 ---
-
-## What this action does
-
-- Downloads the Sparkle release of `sparkle-version` and stops when its SHA-256 differs from
-  `sparkle-sha256`.
-- Runs `generate_appcast` on `archives-directory` with the private key on standard input. The key
-  is never written to a file.
-- Writes the number of entries and of signed enclosures to the step summary.
-
-`generate_appcast` signs an update only when the `SUPublicEDKey` in the application's `Info.plist`
-belongs to the private key. An application built without it gets an appcast entry with no
-signature, and Sparkle refuses that update.
 
 ## Usage
 
@@ -50,8 +37,7 @@ signature, and Sparkle refuses that update.
 
 ## Building and contributing
 
-`tests/run.sh` makes a fixture application and a new key, writes its appcast and checks the
-signature.
+Run the tests with `tests/run.sh`.
 
 ## Authors and acknowledgment
 
